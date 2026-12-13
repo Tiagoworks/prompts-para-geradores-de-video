@@ -1,5 +1,5 @@
 ---
-name: criador-de-prompts-de-video
+name: prompts-para-geradores-de-video
 description: >-
   Agent Skill que cria, melhora, converte e corrige prompts para geração e edição de vídeo com IA:
   T2V, animar foto (I2V), transição entre primeiro e último quadro, extensão, troca de fundo ou
@@ -9,9 +9,9 @@ description: >-
   (incluindo português), sincronia labial, áudio nativo, correção de vídeo IA com defeito (mão
   torta, rosto mudando) ou prompts para Google Veo, Kling AI, Runway, ByteDance Seedance, Alibaba
   Wan, MiniMax Hailuo, Luma Ray, Meta Muse Video, LTX, HunyuanVideo, Vidu, Pika ou PixVerse. Não
-  acione para prompts de texto, código ou imagem fixa (use criador-de-prompts), vídeo programático
-  em HTML/GSAP/FFmpeg/Three.js (use criar-videos), copy comercial (use escrever-e-vender) nem
-  roteiro editorial PT-BR (use anti-escrita-de-ia-ptbr).
+  acione para prompts de texto, código ou imagem fixa (use criador-de-prompts-para-ia), vídeo programático
+  em HTML/GSAP/FFmpeg/Three.js (use criar-videos-por-codigo), copy comercial (use copy-de-vendas-e-conversao) nem
+  roteiro editorial PT-BR (use escrita-humana-sem-ia-ptbr).
 license: MIT
 metadata:
   contextual_resources:

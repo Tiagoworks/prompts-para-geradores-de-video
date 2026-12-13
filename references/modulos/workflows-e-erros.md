@@ -4,7 +4,7 @@ Siga este guia transversal para manter consistência visual entre planos, decupa
 
 ## 1. Estratégia de produção: imagem-âncora primeiro
 
-- Para qualquer projeto com mais de 1 plano, gere primeiro as âncoras estáticas (folha de personagem em 2 a 4 ângulos, placas de cenário e paleta de luz) antes de animar (para escrever o prompt dessas imagens estáticas, delegue para `criador-de-prompts`). Texto puro raramente mantém rosto, figurino e cenário idênticos entre vários clipes.
+- Para qualquer projeto com mais de 1 plano, gere primeiro as âncoras estáticas (folha de personagem em 2 a 4 ângulos, placas de cenário e paleta de luz) antes de animar (para escrever o prompt dessas imagens estáticas, delegue para `criador-de-prompts-para-ia`). Texto puro raramente mantém rosto, figurino e cenário idênticos entre vários clipes.
 - Quando trabalhar só com texto em múltiplos planos, copie exatamente a mesma **frase-âncora fixa** (idade, traços faciais, roupa exata, paleta e fonte de luz) em todos os planos, sem parafrasear.
   - **Modelo de frase-âncora:** `Woman in her early 30s, shoulder-length dark curly hair tied halfway back, matte olive utility jacket over a cream ribbed tee, small gold hoop earrings, lit by soft 45-degree overcast daylight.`
 

@@ -2,7 +2,7 @@
 
 Quem gera vídeo com IA conhece o jeito mais rápido de queimar créditos: você pede uma cena simples e o gerador devolve uma mão com seis dedos, troca o rosto do personagem no meio do plano, entorta o letreiro da fachada ou gera fala em inglês quebrado quando você pediu português. No modo imagem para vídeo (I2V), basta redescrever a foto inteira para o motor ignorar a imagem original e inventar outro cenário.
 
-A `criador-de-prompts-de-video` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que converte pedidos casuais, fotos ou roteiros em prompts de direção cinematográfica calibrados para os motores ativos de geração e edição de vídeo com IA.
+A `prompts-para-geradores-de-video` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que converte pedidos casuais, fotos ou roteiros em prompts de direção cinematográfica calibrados para os motores ativos de geração e edição de vídeo com IA.
 
 ## Por que gera cenas utilizáveis na primeira tentativa
 
@@ -37,12 +37,12 @@ A `criador-de-prompts-de-video` é uma **Agent Skill** em português do Brasil (
 
 ## Relação com outras skills
 
-Use `criador-de-prompts-de-video` para geração, animação de foto (I2V), edição, decupagem e conserto de vídeo com IA. Para texto, código, agentes e imagens fixas, use `criador-de-prompts`. Para vídeo renderizado por código (HTML, GSAP, FFmpeg ou Three.js), use `criar-videos`. Para roteiros falados prontos, use `escrever-e-vender` (copy comercial) ou `anti-escrita-de-ia-ptbr` (roteiro editorial em PT-BR).
+Use `prompts-para-geradores-de-video` para geração, animação de foto (I2V), edição, decupagem e conserto de vídeo com IA. Para texto, código, agentes e imagens fixas, use `criador-de-prompts-para-ia`. Para vídeo renderizado por código (HTML, GSAP, FFmpeg ou Three.js), use `criar-videos-por-codigo`. Para roteiros falados prontos, use `copy-de-vendas-e-conversao` (copy comercial) ou `escrita-humana-sem-ia-ptbr` (roteiro editorial em PT-BR).
 
 ## Estrutura da skill
 
 ```text
-criador-de-prompts-de-video/
+prompts-para-geradores-de-video/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
@@ -64,14 +64,14 @@ criador-de-prompts-de-video/
 
 ## Instalação e uso
 
-Funciona apenas com texto, sem scripts ou dependências locais. Baixe `criador-de-prompts-de-video.zip` na aba Releases e importe pela interface de skills, ou copie a pasta `criador-de-prompts-de-video/` para o diretório de skills do seu agente:
+Funciona apenas com texto, sem scripts ou dependências locais. Baixe `prompts-para-geradores-de-video.zip` na aba Releases e importe pela interface de skills, ou copie a pasta `prompts-para-geradores-de-video/` para o diretório de skills do seu agente:
 
 - **Chats e apps com suporte a Agent Skills (upload do `.zip`):** Claude (Claude.ai), Gemini (web e Chrome), ChatGPT (planos com Skills) e Grok Build
-- **Claude Code:** `~/.claude/skills/criador-de-prompts-de-video` ou `.claude/skills/criador-de-prompts-de-video`
-- **Google Antigravity, Codex, Grok Build, OpenCode, Roo Code e padrão aberto:** `.agents/skills/criador-de-prompts-de-video`
-- **Cursor:** `.cursor/skills/criador-de-prompts-de-video`
-- **GitHub Copilot e VS Code:** `.github/skills/criador-de-prompts-de-video`
-- **Gemini CLI:** `~/.gemini/skills/criador-de-prompts-de-video` ou `.gemini/skills/criador-de-prompts-de-video`
+- **Claude Code:** `~/.claude/skills/prompts-para-geradores-de-video` ou `.claude/skills/prompts-para-geradores-de-video`
+- **Google Antigravity, Codex, Grok Build, OpenCode, Roo Code e padrão aberto:** `.agents/skills/prompts-para-geradores-de-video`
+- **Cursor:** `.cursor/skills/prompts-para-geradores-de-video`
+- **GitHub Copilot e VS Code:** `.github/skills/prompts-para-geradores-de-video`
+- **Gemini CLI:** `~/.gemini/skills/prompts-para-geradores-de-video` ou `.gemini/skills/prompts-para-geradores-de-video`
 
 Depois de instalar, descreva a cena em português comum, cole o roteiro ou envie o prompt que deu defeito. A skill escolhe o motor quando você não citar um e entrega o prompt pronto para copiar.
 
