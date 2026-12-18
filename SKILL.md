@@ -1,21 +1,10 @@
 ---
 name: prompts-para-geradores-de-video
-description: >-
-  Agent Skill que cria, melhora, converte e corrige prompts para geração e edição de vídeo com IA:
-  T2V, animar foto (I2V), transição entre primeiro e último quadro, extensão, troca de fundo ou
-  roupa, consistência de personagem, decupagem de roteiro e sequências multi-plano. Acione sempre
-  que o usuário pedir prompt de vídeo, Reels, TikTok, Shorts, comercial em vídeo, UGC, vlog, cena
-  de filme, trailer, clipe, curta, câmera lenta, tomada de drone, fala ou diálogo em vídeo
-  (incluindo português), sincronia labial, áudio nativo, correção de vídeo IA com defeito (mão
-  torta, rosto mudando) ou prompts para Google Veo, Kling AI, Runway, ByteDance Seedance, Alibaba
-  Wan, MiniMax Hailuo, Luma Ray, Meta Muse Video, LTX, HunyuanVideo, Vidu, Pika ou PixVerse. Não
-  acione para prompts de texto, código ou imagem fixa (use criador-de-prompts-para-ia), vídeo programático
-  em HTML/GSAP/FFmpeg/Three.js (use criar-videos-por-codigo), copy comercial (use copy-de-vendas-e-conversao) nem
-  roteiro editorial PT-BR (use escrita-humana-sem-ia-ptbr).
+description: "Skill Agent Prompts para Geradores de Vídeo: cria, corrige e converte prompts cinematográficos para vídeo por IA (T2V, I2V, extensão, áudio nativo, diálogo, consistência) em Veo, Kling, Runway, Seedance, Wan, Hailuo, Luma, Vidu e Pika. Otimizada para economia de janela de contexto (carregamento progressivo). Não use para imagem fixa (criador-de-prompts-para-ia) nem vídeo por código (criar-videos-por-codigo)."
 license: MIT
 metadata:
   contextual_resources:
-    - path: references/modulos/escolha-de-motor.md
+    - path: references/escolha-de-motor.md
       triggers:
         - qual motor
         - melhor motor
@@ -32,7 +21,7 @@ metadata:
         - sem motor
         - escolher motor
         - recomendar motor
-    - path: references/modulos/cinematografia-e-som.md
+    - path: references/cinematografia-e-som.md
       triggers:
         - prompt cinematografico
         - prompt cinematográfico
@@ -53,14 +42,14 @@ metadata:
         - slow motion
         - tomada de drone
         - timelapse ia
-        - plano sequencia ia
+        - plano sequência ia
         - plano sequência ia
         - plano-sequencia ia
         - cena de filme
         - trailer ia
         - clipe de video ia
         - clipe de vídeo ia
-    - path: references/modulos/arquetipos-de-prompt.md
+    - path: references/arquetipos-de-prompt.md
       triggers:
         - prompt reels
         - video pro reels
@@ -95,7 +84,7 @@ metadata:
         - animar fachada
         - prompt completo de video
         - prompt completo de vídeo
-    - path: references/modulos/workflows-e-erros.md
+    - path: references/workflows-e-erros.md
       triggers:
         - i2v
         - image to video
@@ -113,7 +102,7 @@ metadata:
         - ultimo quadro
         - último quadro
         - keyframe
-        - consistencia
+        - consistência
         - consistência
         - continuidade
         - personagem igual
@@ -137,7 +126,7 @@ metadata:
         - estender vídeo
         - continuar video
         - continuar vídeo
-        - edicao de video
+        - edição de video
         - edição de vídeo
         - editar video
         - editar vídeo
@@ -159,7 +148,7 @@ metadata:
         - corrigir vídeo
         - consertar video
         - consertar vídeo
-    - path: references/motores/google-veo.md
+    - path: references/google-veo.md
       triggers:
         - veo
         - google veo
@@ -173,7 +162,7 @@ metadata:
         - video no gemini
         - google flow
         - flow veo
-    - path: references/motores/kling-e-runway.md
+    - path: references/kling-e-runway.md
       triggers:
         - kling
         - kling ai
@@ -187,21 +176,21 @@ metadata:
         - aleph 2.0
         - act-two
         - act two
-    - path: references/motores/seedance.md
+    - path: references/sub/seedance.md
       triggers:
         - seedance
         - seedance 2.5
         - bytedance video
         - modelark video
         - dreamina video
-    - path: references/motores/wan.md
+    - path: references/sub/wan.md
       triggers:
         - wan
         - wan 3
         - wan 3.0
         - wan 3.0 prime
         - alibaba video
-    - path: references/motores/minimax-hailuo-e-luma.md
+    - path: references/sub/minimax-hailuo-e-luma.md
       triggers:
         - minimax
         - hailuo
@@ -215,13 +204,13 @@ metadata:
         - dream machine
         - ray 3.2
         - ray 3.14
-    - path: references/motores/meta-muse-video.md
+    - path: references/sub/meta-muse-video.md
       triggers:
         - muse video
         - meta muse video
         - meta video
         - meta ai video
-    - path: references/motores/open-source-e-alternativos.md
+    - path: references/sub/open-source-e-alternativos.md
       triggers:
         - ltx
         - ltx-2.5
@@ -242,9 +231,20 @@ metadata:
         - comfyui video
 ---
 
-# Criador de Prompts de Vídeo
+# Prompts para Geradores de Vídeo
 
 Converta pedidos naturais, ideias soltas, fotos ou roteiros em prompts cinematográficos completos de geração e edição de vídeo com IA, com direção de câmera limpa, física crível, ritmo proporcional à duração e áudio calibrado.
+
+## Execução em Etapas com Gates e Loops
+
+Execute todo pedido (plano único, I2V, edição, sequência multi-cena, decupagem de roteiro ou auditoria de defeito) nas **3 etapas obrigatórias abaixo**, calibrando o nível de detalhe ao escopo da cena, com **gate binário (`PASS`/`CORRIGIR`)** por etapa e **loop cirúrgico** somente na etapa ou plano reprovado (máximo **3 rodadas** por etapa):
+
+1. **Etapa 1 (Triagem, Seleção de Motor e Guias):** identifique o tipo de pedido (T2V, I2V, primeiro/último quadro, extensão, edição, multi-cena ou diagnóstico), selecione o motor adequado (`references/escolha-de-motor.md` quando não informado) e abra apenas os guias necessários em `references/` ou `references/sub/`.
+   - **Gate 1 (`PASS`/`CORRIGIR`):** motor compatível com o objetivo (incluindo suporte real a PT-BR quando houver fala), proporção/duração alinhadas e guias carregados.
+2. **Etapa 2 (Âncora de Continuidade e Construção por Plano):** em sequências multi-cena, trave a âncora fixa de personagem e luz; construa cada plano em prosa contínua com enquadramento, suporte, lente, física filmável, luz motivada, áudio calibrado ao motor e parâmetros externos separados da prosa (respeitando faixa de palavras, teto de segundos e 10 a 15 palavras de fala a cada 6 a 8 s).
+   - **Gate 2 (`PASS`/`CORRIGIR`):** direção visual filmável sem adjetivos vazios, respeito ao insumo (I2V/extensão/edição), densidade e duração dentro dos tetos do motor.
+3. **Etapa 3 (Auditoria Final e Entrega):** valide ausência de rótulos burocráticos no prompt, zero menção a áudio ou `"No music"` em motor mudo, respeito ao limite de 10 a 15 palavras de fala a cada 6 a 8 s e todos os parâmetros externos fora da prosa.
+   - **Gate 3 (`PASS`/`CORRIGIR`):** todos os critérios aprovados. Se qualquer item der `CORRIGIR`, execute loop cirúrgico apenas no plano ou trecho reprovado até fechar `PASS`.
 
 ## 1. Triagem natural (entregar direto vs. perguntar)
 
@@ -258,20 +258,23 @@ Converta pedidos naturais, ideias soltas, fotos ou roteiros em prompts cinematog
   - **I2V de loja, fachada ou foto sem movimento pedido:** câmera travada ou push-in mínimo, vida sutil no ambiente (luz, reflexo, vapor, pessoas ao fundo) preservando letreiros e geometria da foto.
   - **Curta, trailer ou clipe:** `16:9` (ou `21:9`), dividir em planos curtos de 4 a 8 s com âncora fixa de personagem e luz.
 
-## 2. Roteamento de referências
+## 2. Roteamento de referências (carregamento progressivo)
 
-- **Sem motor citado:** consulte `references/modulos/escolha-de-motor.md` para escolher 1 motor recomendado ao objetivo do pedido (fala em PT-BR, VFX/HDR, multi-plano, edição, consistência de rosto ou local) e carregue o guia desse motor em `references/motores/`.
-- **Com motor citado:** leia o arquivo correspondente em `references/motores/`:
-  - `references/motores/google-veo.md` (Google Veo)
-  - `references/motores/kling-e-runway.md` (Kling AI e Runway)
-  - `references/motores/seedance.md` (ByteDance Seedance)
-  - `references/motores/wan.md` (Alibaba Wan)
-  - `references/motores/minimax-hailuo-e-luma.md` (MiniMax Hailuo e Luma Ray)
-  - `references/motores/meta-muse-video.md` (Meta Muse Video)
-  - `references/motores/open-source-e-alternativos.md` (LTX, HunyuanVideo, Vidu, Pika e PixVerse)
-- **Direção completa, câmera, luz, física e som:** leia `references/modulos/cinematografia-e-som.md`.
-- **Pedidos comerciais, Reels, diálogo, ação, UGC, I2V, transição ou edição:** leia `references/modulos/arquetipos-de-prompt.md`.
-- **I2V, primeiro/último quadro, consistência, decupagem de roteiro, extensão, edição ou conserto de defeitos:** leia `references/modulos/workflows-e-erros.md`.
+Carregue apenas os guias necessários para economizar janela de contexto. Os módulos e motores mais usados ficam em `references/`, e os motores especializados ou alternativos ficam em `references/sub/` (abra-os autonomamente sempre que o pedido ou o motor exigir):
+
+- **Sem motor citado:** consulte `references/escolha-de-motor.md` para escolher 1 motor recomendado ao objetivo do pedido (fala em PT-BR, VFX/HDR, multi-plano, edição, consistência de rosto ou local) e carregue o guia desse motor.
+- **Motores principais (`references/`):**
+  - `references/google-veo.md` (Google Veo)
+  - `references/kling-e-runway.md` (Kling AI e Runway)
+- **Motores especializados e alternativos (`references/sub/`):**
+  - `references/sub/seedance.md` (ByteDance Seedance)
+  - `references/sub/wan.md` (Alibaba Wan)
+  - `references/sub/minimax-hailuo-e-luma.md` (MiniMax Hailuo e Luma Ray)
+  - `references/sub/meta-muse-video.md` (Meta Muse Video)
+  - `references/sub/open-source-e-alternativos.md` (LTX, HunyuanVideo, Vidu, Pika e PixVerse)
+- **Direção completa, câmera, luz, física e som:** leia `references/cinematografia-e-som.md`.
+- **Pedidos comerciais, Reels, diálogo, ação, UGC, I2V, transição ou edição:** leia `references/arquetipos-de-prompt.md`.
+- **I2V, primeiro/último quadro, consistência, decupagem de roteiro, extensão, edição ou conserto de defeitos:** leia `references/workflows-e-erros.md`.
 
 ## 3. Arquitetura do prompt completo
 

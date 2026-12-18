@@ -1,16 +1,19 @@
-# Criador de Prompts de Vídeo
+# Prompts para Geradores de Vídeo
 
 Quem gera vídeo com IA conhece o jeito mais rápido de queimar créditos: você pede uma cena simples e o gerador devolve uma mão com seis dedos, troca o rosto do personagem no meio do plano, entorta o letreiro da fachada ou gera fala em inglês quebrado quando você pediu português. No modo imagem para vídeo (I2V), basta redescrever a foto inteira para o motor ignorar a imagem original e inventar outro cenário.
 
-A `prompts-para-geradores-de-video` é uma **Agent Skill** em português do Brasil (padrão aberto `SKILL.md`) que converte pedidos casuais, fotos ou roteiros em prompts de direção cinematográfica calibrados para os motores ativos de geração e edição de vídeo com IA.
+A `prompts-para-geradores-de-video` é uma **Skill Agent** em português do Brasil (padrão aberto `SKILL.md`) que converte pedidos casuais, fotos ou roteiros em prompts de direção cinematográfica calibrados para os motores ativos de geração e edição de vídeo com IA. **Otimizada para economia de janela de contexto (carregamento progressivo).**
+
+**Tipo:** Skill Agent (opera em etapas obrigatórias com gates de validação e carregamento progressivo de referências para economizar janela de contexto).
 
 ## Por que gera cenas utilizáveis na primeira tentativa
 
 - **Sem questionário para pedidos naturais:** se você pedir "café caindo em câmera lenta pro meu Reels" ou "comercial de perfume", a skill já aplica padrões práticos de proporção, duração, ritmo e som sem travar o fluxo com perguntas desnecessárias.
+- **Execução em etapas com gates e loops:** conduz qualquer pedido (do plano único às sequências multi-cena, decupagens de roteiro e auditorias de defeito) por 3 etapas enxutas com gates binários (`PASS`/`CORRIGIR`) e loops cirúrgicos apenas no plano ou trecho reprovado.
 - **Direção óptica e física filmável:** no lugar de adjetivos vazios como `cinematic` ou `hyper-realistic`, o prompt especifica suporte físico (`tripod`, `dolly`, `Steadicam`, `handheld`, `crane`), lente (`24 mm` a `100 mm macro`), paralaxe em primeiro plano, fonte real de luz e ações com peso, inércia e sombra de contato.
 - **Áudio nativo sob controle:** em motores com som, organiza até 3 camadas (voz ou SFX ligado à ação visível, som ambiente e trilha opcional) e limita falas em português a 10 a 15 palavras por bloco de 6 a 8 segundos para preservar a sincronia labial. Em motores mudos, omite instruções de áudio e evita negações como `"No music"` onde o modelo só entende fraseado positivo.
 - **Respeito ao material de entrada:** em I2V, descreve apenas movimento, câmera e som para preservar geometria e letreiros da foto; em transição de primeiro e último quadro, escreve só a ponte intermediária; em extensão, descreve apenas a próxima batida.
-- **Carregamento sob demanda de 11 guias:** se você não souber qual gerador escolher, a skill consulta `escolha-de-motor.md`, recomenda o motor certo para o objetivo (fala em PT-BR, HDR/VFX, multi-plano, edição ou consistência de rosto) e carrega apenas o guia desse motor.
+- **Carregamento progressivo e economia de contexto:** organiza os 6 guias principais em `references/` (módulos essenciais, Veo, Kling e Runway) e os 5 guias de motores específicos ou alternativos em `references/sub/`. O agente consulta apenas o arquivo necessário para cada pedido.
 - **Parâmetros técnicos separados da prosa:** proporção, duração, resolução, `flow_shift`, `CFG`, frames e modos de interface saem em um bloco **Parâmetros externos**, mantendo o prompt principal limpo para copiar e colar.
 
 ## O que você pede e o que recebe
@@ -43,18 +46,18 @@ Use `prompts-para-geradores-de-video` para geração, animação de foto (I2V), 
 
 ```text
 prompts-para-geradores-de-video/
+├── .gitignore
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
 └── references/
-    ├── modulos/
-    │   ├── arquetipos-de-prompt.md
-    │   ├── cinematografia-e-som.md
-    │   ├── escolha-de-motor.md
-    │   └── workflows-e-erros.md
-    └── motores/
-        ├── google-veo.md
-        ├── kling-e-runway.md
+    ├── arquetipos-de-prompt.md
+    ├── cinematografia-e-som.md
+    ├── escolha-de-motor.md
+    ├── google-veo.md
+    ├── kling-e-runway.md
+    ├── workflows-e-erros.md
+    └── sub/
         ├── meta-muse-video.md
         ├── minimax-hailuo-e-luma.md
         ├── open-source-e-alternativos.md
